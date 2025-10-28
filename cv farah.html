@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Fairuz Farah Mukti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="main-content">
+        <section id="content-area" class="card">
+            <h2>!!Welcome at ma Page!!</h2>
+            <p>Klik opsi di border pink kanan ini untuk mengetahui tentang saya.</p>
+        </section>
+    </main>
+
+
+    <div class="grid-container">
+
+        <header class="header">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="logo.png" alt="Logo Yura" height="45">
+                    <span>Fairuz Farah Mukti</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showSection('about')">Tentang Saya</a></li>
+                    <li><a href="#" onclick="showSection('skills')">Keahlian</a></li>
+                    <li><a href="#" onclick="showSection('projects')">Proyek</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Kontak</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="foto yuramin.jpeg" alt="Foto Profil Fairuz Farah" class="avatar">
+                <h3>Fairuz Farah Mukti</h3>
+                <p>Mahasiswa Sistem Informasi, Universitas Ahmad Dahlan</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <section id="about" class="card">
+                <h2>Tentang saya</h2>
+                <p>Saya adalah mahasiswa prodi Sistem Informasi di Universitas Ahmad Dahlan yang tertarik pada pengembangan web dan desain. Saya cukup menggemari hal baru, terutama di bidang digital dan teknologi, serta ingin mengembangkan solus digital yang bermanfaat bagi banyak orang</p>
+            </section>
+
+            <section id="skills" class="card">
+                <h2>Keahlian</h2>
+                <div class="skill-grid">
+                    <div class="skill-item">Editing Video</div>
+                    <div class="skill-item">Komunikasi antar Tim</div>
+                    <div class="skill-item">Cisco Packet Tracer</div>
+                </div>
+            </section>
+
+            <section id="projects" class="card">
+                <h2>Proyek Saya</h2>
+                <div class="project-container">
+                    <div class="project-item">
+                        <h4>Eksplorasi Bhaasa Pemrograman Pyhton</h4>
+                        <p>Menerapkan konsep dasar dari mata Dasar Pemrograman</p>
+                    </div>
+                    <div class="project-item">
+                        <h4>Website Portofolio Pribadi</h4>
+                        <p>Membangun website responsif dengan HTML, CSS (Flexbox dan Grid), serta menerapkan desain profesional.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="contact" class="footer">
+            <p>Email: <a href="mailto:yootim7@gmail.com">yootim7@gmail.com</a></p>
+            <p>Instagram:  <a href="https://www.instagram.com/yootim7/" target="_blank">@yootim7</a></p>
+            <p>&copy; 2025 FFM</p>
+        </footer>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll(".nav-links a");
+        const contentArea = document.getElementById("content-area");
+
+        function showSection(section) {
+            navLinks.forEach(link => link.classList.remove("active"));
+
+            const activeLink = document.querySelector(`[onclick="showSection('${section}')"]`);
+            if (activeLink) activeLink.classList.add("active");
+
+            if (section === "about") {
+                contentArea.innerHTML = `
+                    <h2>Tentang Saya</h2>
+                    <p>Saya adalah mahasiswa Sistem Informasi di Universitas Ahmad Dahlan yang tertarik pada web development dan desain digital.</p>
+                `;
+            } else if (section === "skills") {
+                contentArea.innerHTML = `
+                    <h2>Keahlian</h2>
+                    <ul>
+                        <li>Editing Video</li>
+                        <li>Komunikasi antar tim</li>
+                        <li>Cisco Packet Tracker</li>
+                    </ul>
+                `;
+            } else if (section === "projects") {
+                contentArea.innerHTML = `
+                    <h2>Proyek Saya</h2>
+                    <div class="project-container">
+                        <div class="project-item">
+                            <h4>Eksplorasi Bahasa Pemrograman Python</h4>
+                            <p>Menerapkan konsep dasar dari mata kuliah Dasar Pemrograman.</p>
+                        </div>
+                        <div class="project-item">
+                            <h4>Website Portofolio Pribadi</h4>
+                            <p>Membangun website responsif dengan HTML, CSS (Flexbox & Grid), serta menerapkan desain profesional.</p>
+                        </div>
+                    </div>
+                `;
+
+            } else if (section === "contact") {
+                contentArea.innerHTML = `
+                    <h2>Kontak Saya</h2>
+                    <p>Email: <a href="mailto:yootim7@gmail.com">yootim7@gmail.com</a></p>
+                    <p>Instagram: <a href="https://instagram.com/yootim7" target="_blank">@yootim7</a></p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
